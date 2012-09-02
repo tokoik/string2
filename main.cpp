@@ -3,8 +3,8 @@
 #include <GL/glfw.h>
 
 /*
- ** 画面表示
- */
+** 画面表示
+*/
 static void display(void)
 {
   // 画面クリア
@@ -12,8 +12,8 @@ static void display(void)
 }
 
 /*
- ** OpenGL の初期設定
- */
+** OpenGL の初期設定
+*/
 static void initialize(void)
 {
   // OpenGL の初期設定
@@ -21,8 +21,8 @@ static void initialize(void)
 }
 
 /*
- ** プログラム終了時の処理
- */
+** プログラム終了時の処理
+*/
 static void terminate(void)
 {
   // GLFW の後処理
@@ -30,8 +30,8 @@ static void terminate(void)
 }
 
 /*
- ** メインプログラム
- */
+** メインプログラム
+*/
 int main(int argc, char *argv[])
 {
   // GLFW の初期化
