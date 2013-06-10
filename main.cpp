@@ -1,66 +1,57 @@
 #include <iostream>
 #include <cstdlib>
 #include <GL/glfw.h>
+#pragma comment (lib, "GLFW.lib")
+#pragma comment (lib, "opengl32.lib")
+#pragma comment (lib, "glu32.lib")
 
 /*
-** ç”»é¢è¡¨ç¤º
+** ‰æ–Ê•\¦
 */
 static void display(void)
 {
-  // ç”»é¢ã‚¯ãƒªã‚¢
+  // ‰æ–ÊƒNƒŠƒA
   glClear(GL_COLOR_BUFFER_BIT);
 }
 
 /*
-** OpenGL ã®åˆæœŸè¨­å®š
+** OpenGL ‚Ì‰Šúİ’è
 */
 static void initialize(void)
 {
-  // OpenGL ã®åˆæœŸè¨­å®š
+  // OpenGL ‚Ì‰Šúİ’è
   glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
 /*
-** ãƒ—ãƒ­ã‚°ãƒ©ãƒ çµ‚äº†æ™‚ã®å‡¦ç†
-*/
-static void terminate(void)
-{
-  // GLFW ã®å¾Œå‡¦ç†
-  glfwTerminate();
-}
-
-/*
-** ãƒ¡ã‚¤ãƒ³ãƒ—ãƒ­ã‚°ãƒ©ãƒ 
+** ƒƒCƒ“ƒvƒƒOƒ‰ƒ€
 */
 int main(int argc, char *argv[])
 {
-  // GLFW ã®åˆæœŸåŒ–
+  // GLFW ‚Ì‰Šú‰»
   if (!glfwInit())
   {
-    std::cerr << "GLFW ã®åˆæœŸåŒ–ã«å¤±æ•—ã—ã¾ã—ãŸ" << std::endl;
+    std::cerr << "GLFW ‚Ì‰Šú‰»‚É¸”s‚µ‚Ü‚µ‚½" << std::endl;
     exit(EXIT_FAILURE);
   }
   
-  // ãƒ—ãƒ­ã‚°ãƒ©ãƒ çµ‚äº†æ™‚ã®å‡¦ç†ã‚’è¨­å®šã™ã‚‹
-  atexit(terminate);
-  
-  // OpenGL ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’é–‹ã
+  // OpenGL ‚ÌƒEƒBƒ“ƒhƒE‚ğŠJ‚­
   if (!glfwOpenWindow(300, 300, 0, 0, 0, 0, 0, 0, GLFW_WINDOW))
   {
-    std::cerr << "OpenGL ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’é–‹ã‘ã¾ã›ã‚“ã§ã—ãŸ" << std::endl;
+    std::cerr << "OpenGL ‚ÌƒEƒBƒ“ƒhƒE‚ğŠJ‚¯‚Ü‚¹‚ñ‚Å‚µ‚½" << std::endl;
     exit(EXIT_FAILURE);
   }
   
-  // åˆæœŸè¨­å®š
+  // ‰Šúİ’è
   initialize();
   
-  // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒé–‹ã„ã¦ã„ã‚‹é–“ç¹°ã‚Šè¿”ã™
+  // ƒEƒBƒ“ƒhƒE‚ªŠJ‚¢‚Ä‚¢‚éŠÔŒJ‚è•Ô‚·
   while (glfwGetWindowParam(GLFW_OPENED))
   {
-    // ç”»é¢è¡¨ç¤º
+    // ‰æ–Ê•\¦
     display();
     
-    // ãƒ€ãƒ–ãƒ«ãƒãƒƒãƒ•ã‚¡ãƒªãƒ³ã‚°
+    // ƒ_ƒuƒ‹ƒoƒbƒtƒ@ƒŠƒ“ƒO
     glfwSwapBuffers();
   }
   
